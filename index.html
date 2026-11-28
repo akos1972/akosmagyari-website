@@ -67,7 +67,44 @@
         <h2 class="section-heading"><span class="heading-number">02.</span> Contact</h2>
         <div class="section-content">
           <p>Feel free to reach out — I'm always happy to connect.</p>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <label for="field-name">Name</label>
+              <input type="text" id="field-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="field-email">Email</label>
+              <input type="email" id="field-email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+              <label for="field-subject">Reason for reaching out</label>
+              <input type="text" id="field-subject" name="subject" autocomplete="off">
+            </div>
+            <div class="form-row">
+              <label for="field-message">Message</label>
+              <textarea id="field-message" name="message" rows="5" required></textarea>
+            </div>
+            <div class="form-row honeypot" aria-hidden="true">
+              <label for="field-company">Company website</label>
+              <input type="text" id="field-company" name="company_website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <button type="submit" class="submit-button">
+              <span>Send message</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </button>
+
+            <p class="form-error" role="alert"></p>
+          </form>
+
+          <div class="form-success" hidden>
+            <h3>Thank you!</h3>
+            <p>Your message has been sent — I'll get back to you soon.</p>
+          </div>
+
           <div class="contact-links">
+            <p class="contact-links-label">Or reach me directly</p>
             <a class="big-link" href="mailto:magyariakos72@gmail.com">
               <span>magyariakos72@gmail.com</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
