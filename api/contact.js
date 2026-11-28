@@ -3,6 +3,50 @@ const { neon } = require("@neondatabase/serverless");
 const sql = neon(process.env.DATABASE_URL);
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const NOTIFY_EMAIL = process.env.CONTACT_NOTIFY_EMAIL || "magyariakos72@gmail.com";
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  }[char]));
+}
+
+async function sendNotificationEmail({ name, email, subject, message }) {
+  if (!process.env.RESEND_API_KEY) {
+    console.warn("RESEND_API_KEY not set; skipping email notification.");
+    return;
+  }
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      from: "Website Contact Form <onboarding@resend.dev>",
+      to: [NOTIFY_EMAIL],
+      reply_to: email,
+      subject: `New contact form message${subject ? `: ${subject}` : ""}`,
+      html: `
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+        ${subject ? `<p><strong>Reason:</strong> ${escapeHtml(subject)}</p>` : ""}
+        <p><strong>Message:</strong></p>
+        <p>${escapeHtml(message).replace(/\n/g, "<br>")}</p>
+      `,
+    }),
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(`Resend API error ${response.status}: ${text}`);
+  }
+}
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -45,6 +89,13 @@ module.exports = async (req, res) => {
       INSERT INTO messages (name, email, subject, message)
       VALUES (${name}, ${email}, ${subject || null}, ${message})
     `;
+
+    try {
+      await sendNotificationEmail({ name, email, subject, message });
+    } catch (notifyErr) {
+      // The message is already saved; a failed notification shouldn't fail the request.
+      console.error("Failed to send contact notification email", notifyErr);
+    }
 
     return res.status(200).json({ ok: true });
   } catch (err) {
