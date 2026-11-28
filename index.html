@@ -5,46 +5,86 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ákos Magyari</title>
 <meta name="description" content="Ákos Magyari — leading HEINEKEN Business Services (HBS).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <header>
-      <h1>Ákos Magyari</h1>
-      <p class="tagline">Leading HEINEKEN Business Services (HBS)</p>
+  <div class="wrapper">
+    <header class="sidebar">
+      <div class="sidebar-top">
+        <h1><a href="#top">Ákos Magyari</a></h1>
+        <h2 class="tagline">Leading HEINEKEN Business Services (HBS)</h2>
+        <p class="intro">Architecting the operating model behind HEINEKEN's global business.</p>
+
+        <nav aria-label="Section navigation">
+          <ul>
+            <li><a href="#about" class="nav-link active" data-nav="about"><span class="nav-line"></span><span class="nav-text">About</span></a></li>
+            <li><a href="#contact" class="nav-link" data-nav="contact"><span class="nav-line"></span><span class="nav-text">Contact</span></a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <ul class="social">
+        <li>
+          <a href="mailto:magyariakos72@gmail.com" aria-label="Email Ákos Magyari">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/akosmagyari/" target="_blank" rel="noopener noreferrer" aria-label="Ákos Magyari on LinkedIn">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V23h-4V8zm7.5 0h3.84v2.05h.05c.54-1 1.86-2.05 3.83-2.05C19.9 8 21 10.1 21 13.3V23h-4v-8.7c0-2.08-.04-4.75-2.9-4.75-2.9 0-3.35 2.27-3.35 4.6V23h-4V8z"></path></svg>
+          </a>
+        </li>
+      </ul>
     </header>
 
-    <section>
-      <p>
-        I lead HEINEKEN Business Services (HBS), HEINEKEN's global organisational unit
-        responsible for driving enterprise value through a unified network of
-        high-performing centres, end-to-end service operations, and critical enabling teams.
-        Reporting to the CFO, I'm accountable for architecting and running the operating model
-        that powers HEINEKEN's global business.
-      </p>
-      <p>
-        As part of HEINEKEN's EverGreen 2030 strategy, I'm leading the mandate to scale our
-        global network, previously growing our Kraków centre from 900 to 2,500+ people while
-        improving productivity, service quality, and culture along the way.
-      </p>
-      <p>
-        Outside of work, I'm a long-term investor, an avid Liverpool FC fan, and I enjoy
-        reading, global cuisines, and travelling with my family to Balaton and Greece.
-      </p>
-    </section>
+    <main>
+      <section id="about" class="reveal">
+        <h2 class="section-heading"><span class="heading-number">01.</span> About</h2>
+        <div class="section-content">
+          <p>
+            I lead HEINEKEN Business Services (HBS), HEINEKEN's global organisational unit
+            responsible for driving enterprise value through a unified network of
+            high-performing centres, end-to-end service operations, and critical enabling teams.
+            Reporting to the CFO, I'm accountable for architecting and running the operating model
+            that powers HEINEKEN's global business.
+          </p>
+          <p>
+            As part of HEINEKEN's EverGreen 2030 strategy, I'm leading the mandate to scale our
+            global network, previously growing our Kraków centre from 900 to 2,500+ people while
+            improving productivity, service quality, and culture along the way.
+          </p>
+          <p>
+            Outside of work, I'm a long-term investor, an avid Liverpool FC fan, and I enjoy
+            reading, global cuisines, and travelling with my family to Balaton and Greece.
+          </p>
+        </div>
+      </section>
 
-    <section class="contact">
-      <h2>Get in touch</h2>
-      <p>
-        <a href="mailto:magyariakos72@gmail.com">magyariakos72@gmail.com</a>
-        &nbsp;·&nbsp;
-        <a href="https://www.linkedin.com/in/akosmagyari/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </p>
-    </section>
+      <section id="contact" class="reveal">
+        <h2 class="section-heading"><span class="heading-number">02.</span> Contact</h2>
+        <div class="section-content">
+          <p>Feel free to reach out — I'm always happy to connect.</p>
+          <div class="contact-links">
+            <a class="big-link" href="mailto:magyariakos72@gmail.com">
+              <span>magyariakos72@gmail.com</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </a>
+            <a class="big-link" href="https://www.linkedin.com/in/akosmagyari/" target="_blank" rel="noopener noreferrer">
+              <span>LinkedIn</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </section>
 
-    <footer>
-      <p>&copy; 2026 Ákos Magyari</p>
-    </footer>
-  </main>
+      <footer>
+        <p>&copy; 2026 Ákos Magyari</p>
+      </footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
